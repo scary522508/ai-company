@@ -14,17 +14,21 @@ from app.core.tools.sandbox import (
 
 
 class TestGetDefaultWorkspaceRoot:
-    def test_windows(self):
-        with patch.object(sys, "platform", "win32"):
-            assert get_default_workspace_root() == "D:/ai_company"
+    def test_env_override(self):
+        with patch.dict(os.environ, {"WORKSPACE_ROOT": "/custom/workspace"}):
+            assert get_default_workspace_root() == "/custom/workspace"
 
-    def test_linux(self):
-        with patch.object(sys, "platform", "linux"):
-            assert get_default_workspace_root() == "/ai_company"
+    def test_windows_default(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with patch.object(sys, "platform", "win32"):
+                result = get_default_workspace_root()
+                assert "ai-company-workspace" in result
 
-    def test_darwin(self):
-        with patch.object(sys, "platform", "darwin"):
-            assert get_default_workspace_root() == "/ai_company"
+    def test_linux_default(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with patch.object(sys, "platform", "linux"):
+                result = get_default_workspace_root()
+                assert "ai-company-workspace" in result
 
 
 class TestEnsureWorkspaceDir:

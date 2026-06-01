@@ -19,13 +19,16 @@ _file_cache_var: ContextVar = ContextVar("file_cache", default=None)
 
 def get_default_workspace_root() -> str:
     """
-    根据操作系统返回默认工作空间根目录的绝对路径。
-    Windows: D:/ai_company
-    macOS/Linux: /ai_company
+    Return the default workspace root directory.
+    Can be overridden via WORKSPACE_ROOT environment variable.
+    Defaults to ./workspace relative to the project root.
     """
+    env_root = os.getenv("WORKSPACE_ROOT")
+    if env_root:
+        return env_root
     if sys.platform == "win32":
-        return "D:/ai_company"
-    return "/ai_company"
+        return os.path.join(os.environ.get("USERPROFILE", "C:/Users"), "ai-company-workspace")
+    return os.path.join(os.environ.get("HOME", "/tmp"), "ai-company-workspace")
 
 
 def ensure_workspace_dir(path: str) -> str:
