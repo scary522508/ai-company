@@ -1,0 +1,30 @@
+  # AI Company 配置文件
+#
+# 执行层：所有 LLM 调用通过 Claude Code 子进程（claude -p）完成
+# 调度层：graph/dispatcher/executor/checker 负责编排和状态管理
+
+# Claude Code 执行配置
+claude:
+  # 默认模型（executor/checker 等开发任务使用）
+  model: sonnet
+  # 纯文本生成任务（planner/decomposer）使用的模型
+  text_model: sonnet
+  # 单任务最大预算（USD）
+  max_budget_usd: 2.0
+  # 单任务最大轮次
+  max_turns: 20
+  # 单任务超时（秒）
+  timeout: 600
+  # 文本生成任务的超时（秒）
+  text_timeout: 300
+  # 文本生成任务的最大轮次
+  text_max_turns: 3
+
+# 工作流配置
+workflow:
+  max_iterations: 20
+  max_checker_iterations: 3
+  timeout_seconds: 300
+  # 任务执行模式：parallel（并行）或 serial（串行）
+  # 串行模式下一个任务完成后再执行下一个，避免 API 并发限速
+  execution_mode: serial

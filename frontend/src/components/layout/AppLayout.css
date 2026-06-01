@@ -1,0 +1,93 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+.app-layout-topbar {
+  height: 48px;
+  min-height: 48px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.app-layout-statsbar {
+  background: var(--bg-card);
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+
+.app-layout-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.app-layout-sidebar-left {
+  width: 260px;
+  min-width: 200px;
+  max-width: 360px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+  padding: 12px;
+  flex-shrink: 0;
+}
+
+.app-layout-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 16px;
+  background: var(--bg-primary);
+}
+
+.app-layout-sidebar-right {
+  width: 300px;
+  min-width: 200px;
+  max-width: 400px;
+  background: var(--bg-sidebar-right);
+  overflow-y: auto;
+  padding: 12px;
+  flex-shrink: 0;
+}
+
+/* 小屏幕：隐藏右栏，左栏变窄 */
+@media (max-width: 1200px) {
+  .app-layout-sidebar-right {
+    width: 240px;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-layout-sidebar-left {
+    width: 200px;
+    min-width: 160px;
+  }
+
+  .app-layout-sidebar-right {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-layout-topbar {
+    height: 44px;
+    padding: 0 8px;
+    gap: 8px;
+  }
+
+  .app-layout-sidebar-left {
+    display: none;
+  }
+
+  .app-layout-main {
+    padding: 12px;
+  }
+}

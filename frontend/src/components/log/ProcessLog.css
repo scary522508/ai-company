@@ -1,0 +1,59 @@
+.process-log {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.process-log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1e293b;
+  margin-bottom: 8px;
+}
+
+.process-log-body {
+  flex: 1;
+  overflow-y: auto;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.process-log-empty {
+  color: #475569;
+  text-align: center;
+  padding: 40px 0;
+  font-size: 13px;
+}
+
+.process-log-entry {
+  padding: 2px 0;
+  word-break: break-all;
+}
+
+.process-log-time {
+  color: #64748b;
+  margin-right: 6px;
+}
+
+.process-log-agent {
+  color: #38bdf8;
+  margin-right: 4px;
+}
+
+.process-log-level {
+  margin-right: 6px;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.level-info { color: #22d3ee; }
+.level-warn { color: #fbbf24; }
+.level-error { color: #f87171; }
+.level-debug { color: #64748b; }
+
+.process-log-msg {
+  color: #e2e8f0;
+}
